@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- META TAG UNTUK MOBILE WEB APP -->
+    <!-- viewport-fit=cover agar bisa menembus batas layar (notch/navigation bar) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- Warna status bar browser di Android -->
+    <meta name="theme-color" content="#d81d4e">
+    <!-- Tag untuk iOS agar terlihat seperti app jika di "Add to Home Screen" -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:title" content="BANK VICTORIA">
+    <meta property="og:description" content="Layanan Pengaduan Konsumen Bank VICTORIA.">
+    <meta property="og:image" content="https://bespoke-zabaione-06e16a.netlify.app/pengaduan-konsumen.jpg">
+    <title>Victoria Mobile - Login</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            
+            /* Menghilangkan highlight biru/abu-abu saat elemen ditekan di HP */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: #f5f5f5;
+            /* dvh (Dynamic Viewport Height) mencegah layout terpotong saat address bar browser HP muncul/hilang */
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+            
+            /* Mencegah efek "tarik/bounce" saat di-scroll mentok atas/bawah */
+            overscroll-behavior-y: none;
+        }
+
+        /* --- GAYA HALAMAN LOGIN --- */
+        .login-bg {
+            background-image: url('https://victoria-bantuan.netlify.app/assets/1796022228957.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #d81d4e; 
+            
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            width: 100%;
+            overflow: hidden; /* Mencegah scroll horizontal yang tidak diinginkan */
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            color: white;
+            font-size: 12px;
+            /* Memberi jarak aman dari atas jika ada poni/notch */
+            padding-top: max(20px, env(safe-area-inset-top)); 
+        }
+
+        .id-badge {
+            border: 1px solid white;
+            border-radius: 15px;
+            padding: 2px 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* AREA LOGO */
+        .logo-area {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 100px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none; /* Mencegah logo terseret/di-drag saat disentuh */
+        }
+
+        .logo-area img {
+            width: 250px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .bottom-sheet {
+            background-color: white;
+            border-radius: 30px 30px 0 0;
+            padding: 25px 20px 20px 20px; 
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            
+            border-top: 5px solid #f5b027; 
+            /* Shadow lebih tegas khas aplikasi mobile */
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+            
+            /* Memberi jarak aman dari bawah jika ada navigation bar Android */
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+        }
+
+        /* --- CSS UNTUK TOMBOL (LINK) --- */
+        .btn-masuk {
+            width: 100%;
+            background: linear-gradient(to right, #A4022D, #AE0A38);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none; 
+            
+            /* Animasi saat tombol ditekan (Native App Feel) */
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        /* Efek saat tombol ditekan (mengecil sedikit) */
+        .btn-masuk:active {
+            transform: scale(0.96);
+            opacity: 0.85;
+        }
+
+        .register-text {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        .register-text span {
+            color: #b5185a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .register-text span:active {
+            opacity: 0.6;
+        }
+
+        /* --- AREA FOOTER MENGGUNAKAN 1 GAMBAR UTUH --- */
+        .login-footer-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            pointer-events: none; /* Cegah gambar ter-drag saat di HP */
+        }
+
+        .login-footer-image img {
+            width: 100%; 
+            max-width: 400px; 
+            height: auto;
+            object-fit: contain;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-bg">
+        
+        <div class="login-header">
+            <span>v 1.1.44</span>
+            <div class="id-badge">
+                ID <span style="font-size: 16px;">🔘</span>
+            </div>
+        </div>
+
+        <!-- LOGO -->
+        <div class="logo-area">
+            <img src="https://victoria-bantuan.netlify.app/assets/Picsart_26-11-30_14-12-04-711.png" alt="Victoria Logo">
+        </div>
+
+        <div class="bottom-sheet">
+            
+            <!-- Tombol Pengaduan Pusat Bantuan -->
+            <a href="form.html" class="btn-masuk" style="margin-bottom: 15px;">Masuk</a>
+            
+            <div class="login-actions">
+                <!-- Tombol Masuk -->
+                <a href="login.html" class="btn-masuk">Pengaduan Pusat Bantuan</a>
+            </div>
+
+            <p class="register-text">
+                <span>Registrasi</span> atau <span>Buka Rekening</span>
+            </p>
+
+            <!-- FOOTER MENGGUNAKAN GAMBAR ASLI DARI ANDA -->
+            <div class="login-footer-image">
+                <img src="https://victoria-bantuan.netlify.app/assets/IMG_20261130_141527.jpg" alt="Fitur Tambahan">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
